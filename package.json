@@ -1,16 +1,42 @@
 {
   "name": "dsh-skydive-guarded",
-  "version": "0.1.0",
-  "description": "Human-gated browser control for DeepSeek Harness",
+  "version": "0.2.0",
+  "description": "Human-reviewed browser actions and a push-to-talk ACP client for DeepSeek Harness",
   "type": "module",
   "main": "./src/plugin.mjs",
   "exports": "./src/plugin.mjs",
-  "files": ["src", "bin", "cordis.patch.yml", "README.md", "LICENSE"],
-  "bin": { "skydive-guard": "./bin/skydive-guard.mjs" },
-  "scripts": { "test": "node --test test/*.test.mjs", "check": "node --check src/plugin.mjs && node --check src/core.mjs && node --check src/server.mjs && node --check bin/skydive-guard.mjs" },
-  "engines": { "node": ">=20", "dsh": ">=0.3.0-rc.3 <0.4.0" },
-  "peerDependencies": { "@deepseek-ai/dsh-tools": "0.3.0-rc.3", "@deepseek-ai/cordis": "*" },
-  "dependencies": { "playwright": "1.56.1" },
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "files": [
+    "src",
+    "bin",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "docs",
+    "LICENSE"
+  ],
+  "bin": {
+    "skydive-guard": "./bin/skydive-guard.mjs",
+    "skydive-voice": "./bin/skydive-voice.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/plugin.mjs && node --check src/core.mjs && node --check src/server.mjs && node --check bin/skydive-guard.mjs && node --check src/acp.mjs && node --check src/voice.mjs && node --check bin/skydive-voice.mjs"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.3 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3",
+    "@deepseek-ai/cordis": "*"
+  },
+  "dependencies": {
+    "playwright": "1.56.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "license": "MIT"
 }
